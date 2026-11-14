@@ -7,7 +7,6 @@
 <meta name="description" content="Simple word-finding exercises for people with aphasia and their caregivers, with cueing tips, how to practice at home, and when to involve a speech therapist.">
 <link rel="canonical" href="https://happypathapps.co/omilia/aphasia-guides/word-finding-exercises/">
 <link rel="icon" type="image/png" href="/omilia/images/omilia-icon.png">
-<meta name="apple-itunes-app" content="app-id=1602156122">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Happy Path Apps">
 <meta property="og:title" content="Word-Finding Exercises for Aphasia: 8 to Try at Home">
@@ -241,6 +240,38 @@
   .om-center { text-align: center; max-width: 760px; margin: 0 auto; }
 
   .om-stars { color: #FBBF24; letter-spacing: 2px; }
+
+  /* First screen shows immediately; only content further down fades in */
+  .om-hero .fade-up, .ag-hero .fade-up { opacity: 1; transform: none; transition: none; }
+
+  /* Phone download bar: appears once the top App Store button scrolls away */
+  .om-getbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    display: none; align-items: center; gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255,255,255,0.97);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 -6px 24px rgba(15,23,42,0.08);
+    transform: translateY(110%); visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s;
+  }
+  .om-getbar.show { transform: none; visibility: visible; }
+  .om-getbar img { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
+  .om-getbar-text { flex: 1; min-width: 0; line-height: 1.2; }
+  .om-getbar-text strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1rem; color: var(--navy); }
+  .om-getbar-text small { color: var(--slate); font-size: 0.82rem; }
+  .om-getbar-btn {
+    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+    background: var(--black); color: white; text-decoration: none;
+    font-weight: 700; font-size: 0.95rem; padding: 11px 16px; border-radius: 999px;
+  }
+  .om-getbar-btn svg { width: 14px; height: 17px; fill: white; }
+  @media (max-width: 700px) {
+    .om-getbar { display: flex; }
+    body.getbar-on { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .om-getbar { transition: none; } }
 
   /* Footer */
   .om-footer { background: var(--black); color: white; padding: 48px 32px; }
@@ -490,6 +521,12 @@
   </div>
 </div>
 
+<div class="om-getbar" id="getbar">
+  <img src="/omilia/images/omilia-icon.png" alt="">
+  <div class="om-getbar-text"><strong>Omilía</strong><small>Free 7-day trial</small></div>
+  <a class="om-getbar-btn" href="https://apps.apple.com/us/app/aphasia-speech-therapy-omil%C3%ADa/id1602156122" target="_blank" rel="noopener" aria-label="Try Omilía free on the App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Try it free</a>
+</div>
+
 <script>
   function toggleMenu() {
     document.querySelector('.hamburger').classList.toggle('open');
@@ -508,6 +545,25 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Phone download bar: visible after the first screen, hidden while another App Store button is in view.
+  (function () {
+    var bar = document.getElementById('getbar');
+    if (!bar) return;
+    var badges = [].slice.call(document.querySelectorAll('a.store-badge[href*="id1602156122"]'));
+    function badgeInView() {
+      var vh = window.innerHeight;
+      return badges.some(function (a) { var r = a.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; });
+    }
+    function update() {
+      var on = window.scrollY > 400 && !badgeInView();
+      bar.classList.toggle('show', on);
+      document.body.classList.toggle('getbar-on', on);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
 </script>
 </body>
 </html>

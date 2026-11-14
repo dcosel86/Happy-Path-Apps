@@ -322,7 +322,6 @@ def render(a):
         f'<meta name="description" content="{escape(a["desc"])}">',
         f'<link rel="canonical" href="{url}">',
         '<link rel="icon" type="image/png" href="/omilia/images/omilia-icon.png">',
-        '<meta name="apple-itunes-app" content="app-id=1602156122">',
         '<meta property="og:type" content="article">',
         '<meta property="og:site_name" content="Happy Path Apps">',
         f'<meta property="og:title" content="{escape(a["title"])}">',
