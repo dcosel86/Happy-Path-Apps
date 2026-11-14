@@ -644,6 +644,9 @@
   @media (max-width: 900px) {
     .om-hero-inner, .om-who-inner, .om-therapists-inner, .om-games-head, .om-proof-inner { grid-template-columns: 1fr; }
     .om-hero-inner { text-align: center; gap: 56px; }
+    /* Stacked layout: keep both tilted screenshots inside the screen */
+    .om-hero-visual .phone { transform: translateX(12%) rotate(3deg); }
+    .om-hero-visual .phone.back { transform: translateX(-80%) rotate(-7deg); }
     .om-brand, .om-hero-cta, .om-hero-meta { justify-content: center; }
     .om-hero-sub { margin-left: auto; margin-right: auto; }
     .om-who-inner { gap: 48px; }
@@ -665,8 +668,8 @@
     .nav-inner { padding: 12px 20px; }
     .om-hero { padding: 110px 16px 64px; }
     .om-hero-glyph { display: none; }
-    .om-hero-visual .phone { width: 220px; }
-    .om-hero-visual .phone.back { width: 190px; top: 40px; }
+    .om-hero-visual .phone { width: min(220px, 58vw); }
+    .om-hero-visual .phone.back { width: min(190px, 50vw); top: 40px; }
     .om-float-card { padding: 10px 12px; }
     .om-float-card.success { right: 0; bottom: 30px; }
     .om-float-card.streak { left: 0; top: -10px; }

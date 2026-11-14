@@ -395,6 +395,9 @@
   }
   @media (max-width: 900px) {
     .ca-hero-inner { grid-template-columns: 1fr; text-align: center; gap: 56px; }
+    /* Stacked layout: keep both tilted screenshots inside the screen */
+    .ca-hero-visual .phone { transform: translateX(12%) rotate(3deg); }
+    .ca-hero-visual .phone.back { transform: translateX(-80%) rotate(-7deg); }
     .ca-brand, .ca-hero-cta, .ca-sports { justify-content: center; }
     .ca-hero-sub { margin-left: auto; margin-right: auto; }
     .ca-footer-inner { flex-direction: column; text-align: center; }
@@ -403,8 +406,8 @@
   @media (max-width: 600px) {
     .nav-inner { padding: 12px 20px; }
     .ca-hero { padding: 110px 16px 64px; }
-    .ca-hero-visual .phone { width: 220px; }
-    .ca-hero-visual .phone.back { width: 190px; top: 40px; }
+    .ca-hero-visual .phone { width: min(220px, 58vw); }
+    .ca-hero-visual .phone.back { width: min(190px, 50vw); top: 40px; }
     .ca-float-card { right: 0; bottom: 30px; padding: 10px 14px; }
     .ca-promise, .ca-how, .ca-sports-sec, .ca-features, .ca-pricing { padding: 64px 16px; }
     .ca-cta { padding: 64px 16px 120px; }

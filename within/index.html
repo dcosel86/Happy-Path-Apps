@@ -324,6 +324,9 @@
   }
   @media (max-width: 900px) {
     .wi-hero-inner { grid-template-columns: 1fr; text-align: center; gap: 56px; }
+    /* Stacked layout: keep both tilted screenshots inside the screen */
+    .wi-hero-visual .phone { transform: translateX(12%) rotate(3deg); }
+    .wi-hero-visual .phone.back { transform: translateX(-80%) rotate(-7deg); }
     .wi-brand, .wi-hero-cta { justify-content: center; }
     .wi-hero-sub { margin-left: auto; margin-right: auto; }
     .wi-owner-card { flex-direction: column; text-align: center; }
@@ -334,8 +337,8 @@
   @media (max-width: 600px) {
     .nav-inner { padding: 12px 20px; }
     .wi-hero { padding: 110px 16px 64px; }
-    .wi-hero-visual .phone { width: 210px; }
-    .wi-hero-visual .phone.back { width: 180px; top: 40px; }
+    .wi-hero-visual .phone { width: min(210px, 58vw); }
+    .wi-hero-visual .phone.back { width: min(180px, 50vw); top: 40px; }
     .wi-role { padding: 40px 16px 120px; }
     .wi-features { padding: 64px 16px 24px; }
     .wi-feature-grid { grid-template-columns: 1fr; }
